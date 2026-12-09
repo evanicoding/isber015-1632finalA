@@ -1,7 +1,11 @@
 public class Maze {
-    String mazeName;
-    int startRow, startCol, startDir, goalRow, goalCol;
-    int[][][] maze = new int[10][10][4];
+    private static final String DIRS = "NESW";     // clockwise: 0=N 1=E 2=S 3=W
+    private static final int[] DR = {-1, 0, 1, 0};
+    private static final int[] DC = {0, 1, 0, -1};
+    private static final int SIZE = 10;            // indexes 1..9 are used
+    private String mazeName;
+    private int startRow, startCol, startDir, goalRow, goalCol;
+    private int[][][] maze = new int[10][10][4];
 
     public Maze(String mazeName, int startRow, int startCol, int startDir, int goalRow, int goalCol) {
         this.mazeName = mazeName;
@@ -12,5 +16,8 @@ public class Maze {
         this.goalCol = goalCol;
     }
 
+    public static int directionIndex(char direction) {
+        return DIRS.indexOf(direction);
+    }
 
 }
