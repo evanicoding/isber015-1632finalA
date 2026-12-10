@@ -20,4 +20,13 @@ public class Maze {
         return DIRS.indexOf(direction);
     }
 
+    public void addSign(int r, int c, String group) {
+        int h = directionIndex(group.charAt(0));
+        for (int i = 1; i < group.length(); i++) {
+            char ch = group.charAt(i);
+            int turn = ch == 'L' ? 3 : ch == 'R' ? 1 : 0;
+            maze[r][c][h] |= 1 << ((h + turn) % 4);
+        }
+    }
+
 }
