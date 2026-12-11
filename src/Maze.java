@@ -29,4 +29,12 @@ public class Maze {
         }
     }
 
+    public String getMazeName() {
+        return mazeName;
+    }
+
+    public Intersection solve(){
+        return null;
+    }
+
 }
