@@ -14,7 +14,6 @@ public class Main {
             while (in.hasNext()) {
                 String name = in.next();
                 if (name.equals("END")) break;
-
                 Maze maze = reader.readMaze(name, in);
                 System.out.println(maze.getMazeName());
                 Intersection end = maze.solve();
